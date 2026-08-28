@@ -16,7 +16,13 @@ export async function chatStream(
   const res = await fetch("http://localhost:11434/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ model, messages, stream: true, think: false }),
+    body: JSON.stringify({
+      model,
+      messages,
+      stream: true,
+      think: false,
+      options: { temperature: 0, num_predict: 450 },
+    }),
     signal,
   });
   if (!res.ok) {

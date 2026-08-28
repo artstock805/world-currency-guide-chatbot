@@ -117,6 +117,14 @@ export default function App() {
         await chatStream(messages, onPiece, "qwen3.5:2b", abortRef.current.signal);
       }
       setPhase("idle");
+      if (!acc.trim()) {
+        acc = "자료를 근거로 답변을 생성하지 못했습니다. 질문을 조금 더 구체적으로 바꿔 다시 시도해 주세요.";
+        setTurns((t) => {
+          const copy = [...t];
+          copy[copy.length - 1] = { ...copy[copy.length - 1], content: acc };
+          return copy;
+        });
+      }
       setJudgeBusy(true);
       try {
         const src = hits.map((h) => `[${h.chunk.id}] ${h.chunk.text}`).join("\n");
