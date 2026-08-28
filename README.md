@@ -25,8 +25,10 @@ npm run dev
 
 ## 배포 (GitHub Pages)
 
-`main` 브랜치 push 시 `.github/workflows/deploy.yml`이 자동으로 빌드·배포합니다.
-레포의 Settings → Pages에서 **GitHub Pages: Actions** 소스를 선택하세요.
+- 저장소: https://github.com/artstock805/world-currency-guide-chatbot
+- 배포 주소: https://artstock805.github.io/world-currency-guide-chatbot/
+- `main` 브랜치 push 시 `.github/workflows/deploy.yml`이 자동으로 빌드·배포합니다 (Actions 소스 사용).
+- 로컬 개발 시 배포 환경과 동일하게 확인하려면 `npm run preview` 후 접속.
 
 ## 구조
 
