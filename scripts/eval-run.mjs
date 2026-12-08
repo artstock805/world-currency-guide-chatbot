@@ -249,7 +249,7 @@ let recallSum = 0;
 let recallCount = 0;
 const outPath = path.join(resultsDir, `eval-${mode}.jsonl`);
 const jl = [];
-for (const [_i, c] of EVAL_SET.slice(startAt, startAt + maxCases).entries()) {
+for (const [i, c] of EVAL_SET.slice(startAt, startAt + maxCases).entries()) {
   const vec = await embed(tokenizer, session, c.q);
   const hits = retrieve(docs, vec, c.q, 15, mode);
   const vecTop3 = hits.filter((h) => h.method === "vector").slice(0, 3).map((h) => h.chunk.id);
